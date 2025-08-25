@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+  <!-- FORM: ajout du header + statusbar (sans states=) -->
+  <record id="view_mgmtsystem_incident_form_state" model="ir.ui.view">
+    <field name="name">mgmtsystem.incident.form.state</field>
+    <field name="model">mgmtsystem.incident</field>
+    <field name="inherit_id" ref="mgmtsystem_incidents.view_mgmtsystem_incident_form"/>
+    <field name="arch" type="xml">
+
+      <xpath expr="//form/sheet" position="before">
+        <header>
+          <button name="action_set_to_analysis"
+                  type="object" string="Passer en analyse"
+                  class="oe_highlight"/>
+          <button name="action_submit_to_qse"
+                  type="object" string="Soumettre à la validation QSE"
+                  class="oe_highlight"
+                  groups="mgmtsystem_incidents.group_incident_supervisor"/>
+          <button name="action_approve"
+                  type="object" string="Approuver"
+                  class="oe_highlight"
+                  groups="mgmtsystem_incidents.group_incident_qse"/>
+          <button name="action_reject"
+                  type="object" string="Refuser"
+                  groups="mgmtsystem_incidents.group_incident_qse"/>
+          <button name="action_close"
+                  type="object" string="Clôturer"
+                  groups="mgmtsystem_incidents.group_incident_qse"/>
+
+          <field name="state" widget="statusbar"
+                 statusbar_visible="draft,analysis,to_approve_qse,approved,rejected,closed"/>
+        </header>
+      </xpath>
+
+	<xpath expr="//form/sheet" position="after">
+  <chatter/>
+</xpath>
+
+      <!-- (Optionnel) Affichage en lecture seule dans le sheet -->
+      <xpath expr="//form/sheet/group" position="inside">
+        <group>
+          <field name="state" readonly="1"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- LIST: ajouter la colonne 'state' après le N° -->
+  <record id="view_mgmtsystem_incident_list_state" model="ir.ui.view">
+    <field name="name">mgmtsystem.incident.list.state</field>
+    <field name="model">mgmtsystem.incident</field>
+    <field name="inherit_id" ref="mgmtsystem_incidents.view_mgmtsystem_incident_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="//list/field[@name='name']" position="after">
+        <field name="state"/>
+      </xpath>
+    </field>
+  </record>
+
+<!-- FORM (2) : reconstruire le group principal avec des <label> explicites -->
+<record id="view_mgmtsystem_incident_form_labels" model="ir.ui.view">
+  <field name="name">mgmtsystem.incident.form.labels</field>
+  <field name="model">mgmtsystem.incident</field>
+  <field name="inherit_id" ref="mgmtsystem_incidents.view_mgmtsystem_incident_form"/>
+  <field name="priority" eval="20"/> <!-- s’applique après la vue d’origine -->
+  <field name="arch" type="xml">
+    <!-- On remplace le premier <group> du <sheet> par une grille à 2 colonnes avec labels -->
+    <xpath expr="//form/sheet/group[1]" position="replace">
+      <group col="2">
+        <group>
+          <field name="name" readonly="1"/>
+          <field name="type_incident"/>
+          <field name="description"/>
+          <field name="date_incident"/>
+          <field name="lieu"/>
+          <field name="site_id"/>
+          <field name="service"/>
+        </group>
+        <group>
+          <field name="responsable_id"/>
+          <field name="gravite"/>
+          <field name="impact"/>
+          <field name="causes"/>
+          <field name="risk_id"/>
+          <field name="attachment_ids" widget="many2many_binary"/>
+        </group>
+      </group>
+    </xpath>
+  </field>
+</record>
+
+
+  <!-- SEARCH: filtres avec 'name' + group by -->
+  <record id="view_mgmtsystem_incident_search_state" model="ir.ui.view">
+    <field name="name">mgmtsystem.incident.search.state</field>
+    <field name="model">mgmtsystem.incident</field>
+    <field name="arch" type="xml">
+      <search string="Recherche Incidents">
+        <field name="name"/>
+        <filter name="state_draft"     string="Brouillons"        domain="[('state','=','draft')]"/>
+        <filter name="state_analysis"  string="En analyse"        domain="[('state','=','analysis')]"/>
+        <filter name="state_to_qse"    string="À valider QSE"     domain="[('state','=','to_approve_qse')]"/>
+        <filter name="state_approved"  string="Validés"           domain="[('state','=','approved')]"/>
+        <filter name="state_rejected"  string="Rejetés"           domain="[('state','=','rejected')]"/>
+        <filter name="state_closed"    string="Clôturés"          domain="[('state','=','closed')]"/>
+        <group expand="0" string="Regrouper par">
+          <filter name="grp_state"       string="État"         context="{'group_by': 'state'}"/>
+          <filter name="grp_responsable" string="Responsable"  context="{'group_by': 'responsable_id'}"/>
+          <filter name="grp_site"        string="Site"         context="{'group_by': 'site_id'}"/>
+          <filter name="grp_service"     string="Service"      context="{'group_by': 'service'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <!-- ACTION: lier explicitement la search_view (sans inherit) -->
+  <record id="action_mgmtsystem_incident" model="ir.actions.act_window">
+    <field name="search_view_id" ref="mgmtsystem_incidents.view_mgmtsystem_incident_search_state"/>
+  </record>
+
+</odoo>
+

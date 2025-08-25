@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Menu parent : Management System -->
+    <menuitem id="menu_test_root"
+              name="Test (Items)"
+              parent="mgmtsystem.menu_mgmtsystem_root"
+              sequence="90"
+              groups="mgmtsystem.group_mgmtsystem_viewer"/>
+
+    <!-- Vues -->
+    <record id="view_test_item_list" model="ir.ui.view">
+        <field name="name">test.item.list</field>
+        <field name="model">test.item</field>
+        <field name="arch" type="xml">
+            <!-- Odoo 18 accepte <list>; on ne met PAS de <field name="type"> -->
+            <list>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_test_item_form" model="ir.ui.view">
+        <field name="name">test.item.form</field>
+        <field name="model">test.item</field>
+        <field name="arch" type="xml">
+            <form string="Item de test">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_test_item" model="ir.actions.act_window">
+        <field name="name">Items</field>
+        <field name="res_model">test.item</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_test_item_list"/>
+    </record>
+
+    <!-- Sous-menu pointant sur l’action -->
+    <menuitem id="menu_test_items"
+              name="Items"
+              parent="menu_test_root"
+              action="action_test_item"
+              sequence="10"
+              groups="mgmtsystem.group_mgmtsystem_viewer"/>
+
+</odoo>

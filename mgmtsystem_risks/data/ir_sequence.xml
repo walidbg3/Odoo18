@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="seq_mgmtsystem_risk" model="ir.sequence">
+    <field name="name">Risque</field>
+    <field name="code">mgmtsystem.risk</field>
+    <field name="prefix">RSK%(y)s-</field>
+    <field name="padding">4</field>
+</record>
+
+<record id="seq_mgmtsystem_risk_evaluation" model="ir.sequence">
+    <field name="name">Évaluation</field>
+    <field name="code">mgmtsystem.risk.evaluation</field>
+    <field name="prefix">EVAL%(y)s-</field>
+    <field name="padding">4</field>
+</record>
+
+<record id="seq_mgmtsystem_risk_action" model="ir.sequence">
+    <field name="name">Action</field>
+    <field name="code">mgmtsystem.risk.action</field>
+    <field name="prefix">ACT%(y)s-</field>
+    <field name="padding">4</field>
+</record>
+
+<record id="seq_mgmtsystem_risk_reevaluation" model="ir.sequence">
+    <field name="name">Réévaluation</field>
+    <field name="code">mgmtsystem.risk.reevaluation</field>
+    <field name="prefix">REEVAL%(y)s-</field>
+    <field name="padding">4</field>
+</record>
+
+<record id="seq_mgmtsystem_risk_regulatory" model="ir.sequence">
+    <field name="name">Réglementaire</field>
+    <field name="code">mgmtsystem.risk.regulatory</field>
+    <field name="prefix">REG%(y)s-</field>
+    <field name="padding">4</field>
+</record>
+</odoo>

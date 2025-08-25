@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+  <record id="comp_cat_technique" model="mgmtsystem.competency.category">
+    <field name="name">Technique</field>
+    <field name="sequence">10</field>
+  </record>
+  <record id="comp_cat_securite" model="mgmtsystem.competency.category">
+    <field name="name">Sécurité</field>
+    <field name="sequence">20</field>
+  </record>
+  <record id="comp_cat_management" model="mgmtsystem.competency.category">
+    <field name="name">Management</field>
+    <field name="sequence">30</field>
+  </record>
+</odoo>

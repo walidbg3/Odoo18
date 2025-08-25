@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- ACTION & MENU -->
+  <record id="action_competency_profile" model="ir.actions.act_window">
+    <field name="name">Fiches de compétences</field>
+    <field name="res_model">mgmtsystem.competency.profile</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p>Centralisez les compétences et certifications par collaborateur.</p>
+    </field>
+  </record>
+
+  <menuitem id="menu_competency_root"
+            name="Compétences"
+            parent="mgmtsystem.menu_mgmtsystem_root"
+            sequence="80"/>
+
+  <menuitem id="menu_competency_profiles"
+            name="Fiches de compétences"
+            parent="menu_competency_root"
+            action="action_competency_profile"
+            sequence="10"/>
+
+  <!-- LIST -->
+  <record id="view_mgmtsystem_competency_profile_list" model="ir.ui.view">
+    <field name="name">mgmtsystem.competency.profile.list</field>
+    <field name="model">mgmtsystem.competency.profile</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="employee_id"/>
+        <field name="job_id"/>
+        <field name="department_id"/>
+        <field name="site_id"/>
+        <field name="gap_count"/>
+        <field name="create_date"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM -->
+  <record id="view_mgmtsystem_competency_profile_form" model="ir.ui.view">
+    <field name="name">mgmtsystem.competency.profile.form</field>
+    <field name="model">mgmtsystem.competency.profile</field>
+    <field name="arch" type="xml">
+      <form string="Fiche de compétences">
+        <header>
+          <button name="action_print_competency_profile"
+                  type="object"
+                  string="Imprimer la fiche"
+                  class="btn-primary"/>
+        </header>
+
+        <sheet>
+          <group col="2">
+            <group>
+              <field name="employee_id" options="{'no_open': False}"/>
+              <field name="job_id"/>
+              <field name="department_id"/>
+              <field name="site_id"/>
+            </group>
+            <group>
+              <field name="gap_count" readonly="1"/>
+              <field name="note"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Compétences">
+              <field name="profile_skill_ids">
+                <list>
+                  <field name="sequence"/>
+                  <field name="category_filter_id" optional="show" string="Catégorie (filtre)"/>
+		  <field name="skill_id"/>
+                  <field name="required_level"/>
+                  <field name="current_level"/>
+                  <field name="gap" readonly="1"/>
+                  <field name="comment"/>
+                </list>
+              </field>
+            </page>
+            <page string="Certifications">
+              <field name="certification_ids" context="{'default_profile_id': id}">
+                <list>
+                  <field name="name"/>
+                  <field name="valid_from"/>
+                  <field name="valid_until"/>
+                  <field name="days_to_expiry" readonly="1"/>
+                  <field name="is_expiring" readonly="1"/>
+                </list>
+                <form string="Certification">
+                  <group col="2">
+                    <group>
+                      <field name="name"/>
+                      <field name="valid_from"/>
+                      <field name="valid_until"/>
+                    </group>
+                    <group>
+                      <field name="days_to_expiry" readonly="1"/>
+                      <field name="is_expiring" readonly="1"/>
+                    </group>
+                  </group>
+
+                  <group>
+                    <field name="attachment_ids"
+                          widget="many2many_binary"
+                          context="{
+                            'default_res_model': 'mgmtsystem.competency.profile.cert',
+                            'default_res_id': id
+                          }"/>
+                  </group>
+                </form>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+
+  <!-- SEARCH -->
+  <record id="view_mgmtsystem_competency_profile_search" model="ir.ui.view">
+  <field name="name">mgmtsystem.competency.profile.search</field>
+  <field name="model">mgmtsystem.competency.profile</field>
+  <field name="arch" type="xml">
+    <search string="Recherche fiches">
+      <!-- Champs sûrs (assurez-vous qu’ils existent bien sur le modèle) -->
+      <field name="employee_id"/>
+      <field name="job_id"/>
+      <field name="department_id"/>
+
+      <!-- Filtres simples -->
+      <filter name="with_gap" string="Avec écarts" domain="[('gap_count','>',0)]"/>
+      <filter name="without_gap" string="Sans écart" domain="[('gap_count','=',0)]"/>
+
+      <!-- Group By -->
+      <group expand="0" string="Regrouper par">
+        <filter name="grp_job" string="Poste" context="{'group_by':'job_id'}"/>
+        <filter name="grp_department" string="Service" context="{'group_by':'department_id'}"/>
+      </group>
+    </search>
+  </field>
+</record>
+
+
+</odoo>

@@ -1,0 +1,26 @@
+{
+    "name": "Management System - Fiche de Compétences",
+    "version": "1.0.0",
+    "summary": "Fiche de compétences par collaborateur (compétences, niveaux, certifications, PDF & rappels)",
+    "category": "Human Resources",
+    "website": "https://example.com",
+    "author": "Walid",
+    "license": "LGPL-3",
+    "depends": ["base", "mail", "hr", "mgmtsystem"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+	"data/competency_category_data.xml",
+        "data/cron.xml",
+	"report/competency_profile_report.xml",
+	"views/competency_profile_views.xml",
+        "views/competency_category_views.xml",    
+        "views/training_plan_views.xml",
+        "views/training_session_views.xml",
+        "report/training_session_report.xml",
+        "views/training_evaluation_views.xml",
+        "views/dashboard_views.xml",
+    ],
+    "installable": True,
+    "application": False
+}

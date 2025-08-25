@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- Action -->
+  <record id="action_training_evaluation" model="ir.actions.act_window">
+    <field name="name">Évaluations de formation</field>
+    <field name="res_model">mgmtsystem.training.evaluation</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- Menu (sous le menu racine Compétences) -->
+  <menuitem id="menu_training_evaluation"
+            name="Évaluations de formation"
+            parent="mgmtsystem_competency.menu_competency_root"
+            action="action_training_evaluation"
+            sequence="30"
+            groups="mgmtsystem_competency.group_comp_hr,mgmtsystem_competency.group_comp_manager"/>
+
+  <!-- List -->
+  <record id="view_training_evaluation_list" model="ir.ui.view">
+    <field name="name">mgmtsystem.training.evaluation.list</field>
+    <field name="model">mgmtsystem.training.evaluation</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="session_id"/>
+        <field name="employee_id"/>
+        <field name="date_eval"/>
+        <field name="pre_level"/>
+        <field name="post_level"/>
+        <field name="reaction_score"/>
+        <field name="learning_score"/>
+        <field name="behavior_score"/>
+        <field name="results_score"/>
+        <field name="effectiveness_score"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Form -->
+  <record id="view_training_evaluation_form" model="ir.ui.view">
+    <field name="name">mgmtsystem.training.evaluation.form</field>
+    <field name="model">mgmtsystem.training.evaluation</field>
+    <field name="arch" type="xml">
+      <form string="Évaluation de l’efficacité">
+        <header>
+          <button name="action_mark_done" type="object" string="Marquer terminé"
+                  invisible="state == 'done'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+        </header>
+
+        <sheet>
+          <group col="2">
+            <group>
+              <field name="session_id" options="{'no_open': False}"/>
+              <field name="employee_id"/>
+              <field name="date_eval"/>
+            </group>
+            <group>
+              <field name="pre_level"/>
+              <field name="post_level"/>
+              <field name="presence_rate" readonly="1"/>
+              <field name="effectiveness_score" readonly="1"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Scores Kirkpatrick">
+              <group col="2">
+                <group>
+                  <field name="reaction_score"/>
+                  <field name="learning_score"/>
+                </group>
+                <group>
+                  <field name="behavior_score"/>
+                  <field name="results_score"/>
+                </group>
+              </group>
+            </page>
+
+            <page string="Retours">
+              <group col="2">
+                <group>
+                  <field name="manager_feedback"/>
+                </group>
+                <group>
+                  <field name="employee_feedback"/>
+                </group>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+
+  <!-- Search -->
+  <record id="view_training_evaluation_search" model="ir.ui.view">
+    <field name="name">mgmtsystem.training.evaluation.search</field>
+    <field name="model">mgmtsystem.training.evaluation</field>
+    <field name="arch" type="xml">
+      <search string="Évaluations">
+        <field name="session_id"/>
+        <field name="employee_id"/>
+        <filter string="Brouillons" name="f_draft" domain="[('state','=','draft')]"/>
+        <filter string="Terminées" name="f_done" domain="[('state','=','done')]"/>
+        <group expand="0" string="Grouper par...">
+          <filter string="Formation" name="grp_session" context="{'group_by':'session_id'}"/>
+          <filter string="Collaborateur" name="grp_emp" context="{'group_by':'employee_id'}"/>
+          <filter string="Date" name="grp_date" context="{'group_by':'date_eval'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+</odoo>

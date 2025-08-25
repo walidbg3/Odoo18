@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<!-- security/groups.xml : ajouter AVANT les groupes -->
+<record id="module_category_mgmtsystem" model="ir.module.category">
+  <field name="name">Management System</field>
+  <field name="sequence">60</field>
+</record>
+
+<!-- puis référence-la dans les groupes -->
+<record id="group_incident_qse" model="res.groups">
+  <field name="name">QSE (Incidents)</field>
+  <field name="category_id" ref="mgmtsystem_incidents.module_category_mgmtsystem"/>
+  <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+</record>
+
+<record id="group_incident_supervisor" model="res.groups">
+  <field name="name">Responsable Service (Incidents)</field>
+  <field name="category_id" ref="mgmtsystem_incidents.module_category_mgmtsystem"/>
+  <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+</record>
+
+</odoo>

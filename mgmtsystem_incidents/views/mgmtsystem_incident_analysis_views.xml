@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- Action -->
+  <record id="action_mgmtsystem_incident_analysis" model="ir.actions.act_window">
+    <field name="name">Analyses d’incident</field>
+    <field name="res_model">mgmtsystem.incident.analysis</field>
+    <field name="view_mode">list,form,graph,pivot</field>
+  </record>
+
+  <!-- Menu : lecture pour TOUS les utilisateurs internes -->
+  <menuitem id="menu_mgmtsystem_incident_analysis"
+            name="Analyses d’incident"
+            parent="mgmtsystem_incidents.menu_mgmtsystem_incident_root"
+            action="action_mgmtsystem_incident_analysis"
+            sequence="50"
+            groups="base.group_user"/>
+
+  <!-- LIST -->
+  <record id="view_incident_analysis_list" model="ir.ui.view">
+    <field name="name">mgmtsystem.incident.analysis.list</field>
+    <field name="model">mgmtsystem.incident.analysis</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="incident_id"/>
+        <field name="risk_id"/>
+        <field name="impact_on_risk"/>
+        <field name="site_id"/>
+        <field name="service"/>
+        <field name="responsable_id"/>
+        <field name="create_date"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- FORM -->
+  <record id="view_incident_analysis_form" model="ir.ui.view">
+    <field name="name">mgmtsystem.incident.analysis.form</field>
+    <field name="model">mgmtsystem.incident.analysis</field>
+    <field name="arch" type="xml">
+      <form string="Analyse d’incident">
+        <header>
+          <button name="action_create_action_plan"
+                  type="object"
+                  string="Créer un plan d’actions"
+                  class="oe_highlight"
+                  invisible="[('risk_id','=',False)]"/>
+        </header>
+        <sheet>
+          <group col="2">
+            <group>
+              <field name="incident_id" options="{'no_open': False}"/>
+              <field name="risk_id" context="{'display_risk_code': True}"/>
+              <field name="impact_on_risk"/>
+              <field name="analysis_attachment_ids" widget="many2many_binary"/>
+            </group>
+            <group>
+              <field name="causes_summary"/>
+              <field name="root_cause"/>
+              <field name="recommendations"/>
+            </group>
+          </group>
+
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+
+  <!-- SEARCH -->
+  <record id="view_incident_analysis_search" model="ir.ui.view">
+    <field name="name">mgmtsystem.incident.analysis.search</field>
+    <field name="model">mgmtsystem.incident.analysis</field>
+    <field name="arch" type="xml">
+      <search string="Recherche Analyses">
+        <field name="name"/>
+        <field name="incident_id"/>
+        <field name="risk_id"/>
+        <filter name="impact_inc" string="Impact ↑" domain="[('impact_on_risk','=','increase')]"/>
+        <filter name="impact_dec" string="Impact ↓" domain="[('impact_on_risk','=','decrease')]"/>
+        <filter name="impact_none" string="Aucun impact" domain="[('impact_on_risk','=','none')]"/>
+        <group expand="0" string="Regrouper par">
+          <filter name="grp_impact" string="Impact" context="{'group_by':'impact_on_risk'}"/>
+          <filter name="grp_site" string="Site" context="{'group_by':'site_id'}"/>
+          <filter name="grp_service" string="Service" context="{'group_by':'service'}"/>
+          <filter name="grp_risk" string="Risque" context="{'group_by':'risk_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <!-- SMART BUTTON dans la fiche Incident -->
+  <record id="view_incident_form_add_analysis_button" model="ir.ui.view">
+  <field name="name">mgmtsystem.incident.add.analysis.btn</field>
+  <field name="model">mgmtsystem.incident</field>
+  <field name="inherit_id" ref="mgmtsystem_incidents.view_mgmtsystem_incident_form"/>
+  <field name="priority" eval="30"/>
+  <field name="arch" type="xml">
+    <xpath expr="//form/sheet" position="inside">
+      <div class="oe_button_box" name="button_box">
+        <button name="%(action_mgmtsystem_incident_analysis)d"
+                type="action"
+                class="oe_stat_button"
+                icon="fa-search"
+                domain="[('incident_id','=', id)]"
+                context="{'default_incident_id': id, 'search_default_incident_id': id}">
+          <field name="analysis_count" widget="statinfo" string="Analyses"/>
+        </button>
+      </div>
+    </xpath>
+  </field>
+</record>
+
+
+</odoo>
+

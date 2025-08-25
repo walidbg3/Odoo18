@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="seq_mgmtsystem_incident_analysis" model="ir.sequence">
+    <field name="name">Référence Analyse Incident</field>
+    <field name="code">mgmtsystem.incident.analysis</field>
+    <field name="prefix">ANL-%(year)s-</field>
+    <field name="padding">4</field>
+    <field name="company_id" eval="False"/>
+  </record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mgmtsystem_incident_user,access_mgmtsystem_incident_user,model_mgmtsystem_incident,base.group_user,1,1,1,1
+access_incident_analysis_qse,incident.analysis.qse,model_mgmtsystem_incident_analysis,mgmtsystem_incidents.group_incident_qse,1,1,1,0
+access_incident_analysis_supervisor,incident.analysis.supervisor,model_mgmtsystem_incident_analysis,mgmtsystem_incidents.group_incident_supervisor,1,1,0,0
+access_incident_analysis_user,incident.analysis.user,model_mgmtsystem_incident_analysis,base.group_user,1,0,0,0

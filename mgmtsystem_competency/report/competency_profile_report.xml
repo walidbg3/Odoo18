@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- QWeb template the PDF will render -->
+  <template id="report_competency_profile_document">
+    <!-- provides <main>…</main> wrapper expected by the PDF engine -->
+    <t t-call="web.html_container">
+      <!-- one page per profile -->
+      <t t-foreach="docs" t-as="doc">
+        <!-- provides header/footer/margins -->
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2>Fiche de compétences</h2>
+
+            <p>
+              <strong>Employé :</strong>
+              <t t-esc="doc.employee_id.name or ''"/><br/>
+              <strong>Poste :</strong>
+              <t t-esc="(doc.job_id and doc.job_id.display_name) or ''"/><br/>
+              <strong>Département :</strong>
+              <t t-esc="(doc.department_id and doc.department_id.display_name) or ''"/><br/>
+              <strong>Site :</strong>
+              <t t-esc="doc.site_id or ''"/>
+            </p>
+
+            <h3>Compétences</h3>
+            <t t-if="doc.profile_skill_ids">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Compétence</th>
+                    <th>Niv. requis</th>
+                    <th>Niv. actuel</th>
+                    <th>Écart</th>
+                    <th>Commentaire</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-foreach="doc.profile_skill_ids" t-as="line">
+                    <tr>
+                      <td><t t-esc="line.sequence or ''"/></td>
+                      <td><t t-esc="line.skill_id.display_name or ''"/></td>
+                      <td><t t-esc="line.required_level or ''"/></td>
+                      <td><t t-esc="line.current_level or ''"/></td>
+                      <td><t t-esc="line.gap or 0"/></td>
+                      <td><t t-esc="line.comment or ''"/></td>
+                    </tr>
+                  </t>
+                </tbody>
+              </table>
+            </t>
+            <t t-else="">
+              <p>Aucune compétence.</p>
+            </t>
+
+            <h3>Certifications</h3>
+            <t t-if="doc.certification_ids">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>Certification</th>
+                    <th>Valide du</th>
+                    <th>Valide jusqu’au</th>
+                    <th>Jours restants</th>
+                    <th>Expire bientôt</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-foreach="doc.certification_ids" t-as="c">
+                    <tr>
+                      <td><t t-esc="c.name or ''"/></td>
+                      <td><t t-esc="c.valid_from or ''"/></td>
+                      <td><t t-esc="c.valid_until or ''"/></td>
+                      <td><t t-esc="c.days_to_expiry if c.days_to_expiry is not None else ''"/></td>
+                      <td><t t-esc="'Oui' if c.is_expiring else 'Non'"/></td>
+                    </tr>
+                  </t>
+                </tbody>
+              </table>
+            </t>
+            <t t-else="">
+              <p>Aucune certification.</p>
+            </t>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+
+  <!-- Report action -->
+  <record id="action_report_competency_profile" model="ir.actions.report">
+    <field name="name">Fiche de compétences</field>
+    <field name="model">mgmtsystem.competency.profile</field>
+    <field name="report_type">qweb-pdf</field>
+    <!-- module_name.template_id -->
+    <field name="report_name">mgmtsystem_competency.report_competency_profile_document</field>
+    <field name="report_file">mgmtsystem_competency.report_competency_profile_document</field>
+    <!-- nice filename -->
+    <field name="print_report_name">
+      "'Fiche_Competences_%s' % (object.employee_id.name or 'Profil')"
+    </field>
+    <!-- optional: bind to model so it appears in Print menu -->
+    <field name="binding_model_id" ref="model_mgmtsystem_competency_profile"/>
+    <field name="binding_type">report</field>
+  </record>
+</odoo>
+

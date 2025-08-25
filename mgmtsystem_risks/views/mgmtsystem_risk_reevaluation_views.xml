@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_mgmtsystem_risk_reevaluation_list" model="ir.ui.view">
+        <field name="name">mgmtsystem.risk.reevaluation.list</field>
+        <field name="model">mgmtsystem.risk.reevaluation</field>
+        <field name="arch" type="xml">
+            <list>
+		<field name="reevaluation_ref" readonly="1"/>
+                <field name="risk_ref" string="ID Risque" readonly="1"/>
+                <field name="risk_id"/>
+                <field name="reevaluation_date"/>
+                <field name="new_severity"/>
+                <field name="new_frequency"/>
+                <field name="decision"/>
+                <field name="next_review_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mgmtsystem_risk_reevaluation_form" model="ir.ui.view">
+        <field name="name">mgmtsystem.risk.reevaluation.form</field>
+        <field name="model">mgmtsystem.risk.reevaluation</field>
+        <field name="arch" type="xml">
+            <form string="Réévaluation">
+                <sheet>
+                    <group>
+			<field name="reevaluation_ref" readonly="1"/>
+                        <field name="risk_ref" string="ID Risque" readonly="1"/>
+                        <field name="risk_id"/>
+                        <field name="reevaluation_date"/>
+                        <field name="new_severity"/>
+                        <field name="new_frequency"/>
+                        <field name="new_control"/>
+                        <field name="decision"/>
+                        <field name="next_review_date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mgmtsystem_risk_reevaluation" model="ir.actions.act_window">
+        <field name="name">Réévaluations</field>
+        <field name="res_model">mgmtsystem.risk.reevaluation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mgmtsystem_risk_reevaluation"
+              name="Réévaluations"
+              parent="menu_mgmtsystem_risks"
+              action="action_mgmtsystem_risk_reevaluation"
+              sequence="40"
+              groups="mgmtsystem.group_mgmtsystem_viewer"/>
+</odoo>
+

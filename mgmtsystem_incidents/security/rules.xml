@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- ✅ LECTURE pour TOUS les utilisateurs internes -->
+  <record id="rule_incident_read_all_users" model="ir.rule">
+    <field name="name">Incidents - Lecture pour tous (internes)</field>
+    <field name="model_id" ref="mgmtsystem_incidents.model_mgmtsystem_incident"/>
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    <field name="perm_read" eval="1"/>
+    <field name="perm_write" eval="0"/>
+    <field name="perm_create" eval="0"/>
+    <field name="perm_unlink" eval="0"/>
+  </record>
+
+  <!-- ✍️ ÉCRITURE limitée pour non-QSE (brouillon/analyse) -->
+  <record id="rule_incident_write_non_qse_states" model="ir.rule">
+    <field name="name">Incidents - Non QSE: écriture limitée (draft,analysis)</field>
+    <field name="model_id" ref="mgmtsystem_incidents.model_mgmtsystem_incident"/>
+    <field name="domain_force">['|',('state','=',False),('state','in',('draft','analysis'))]</field>
+    <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    <field name="perm_read" eval="0"/>   <!-- ⚠️ PAS de lecture ici -->
+    <field name="perm_write" eval="1"/>
+    <field name="perm_create" eval="1"/>
+    <field name="perm_unlink" eval="0"/>
+  </record>
+
+  <!-- 🛡️ QSE: accès complet (sauf unlink si vous voulez) -->
+  <record id="rule_incident_full_qse" model="ir.rule">
+    <field name="name">Incidents - QSE: tout accès</field>
+    <field name="model_id" ref="mgmtsystem_incidents.model_mgmtsystem_incident"/>
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="groups" eval="[(4, ref('mgmtsystem_incidents.group_incident_qse'))]"/>
+    <field name="perm_read" eval="1"/>
+    <field name="perm_write" eval="1"/>
+    <field name="perm_create" eval="1"/>
+    <field name="perm_unlink" eval="0"/>
+  </record>
+
+  <!-- (OPTIONNEL) Lecture pour les utilisateurs Portail -->
+  <record id="rule_incident_read_portal" model="ir.rule">
+    <field name="name">Incidents - Lecture Portail</field>
+    <field name="model_id" ref="mgmtsystem_incidents.model_mgmtsystem_incident"/>
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    <field name="perm_read" eval="1"/>
+    <field name="perm_write" eval="0"/>
+    <field name="perm_create" eval="0"/>
+    <field name="perm_unlink" eval="0"/>
+  </record>
+
+</odoo>
+

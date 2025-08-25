@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <record id="action_report_training_session" model="ir.actions.report">
+    <field name="name">Rapport de participation</field>
+    <field name="model">mgmtsystem.training.session</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">mgmtsystem_competency.report_training_session_document</field>
+    <field name="print_report_name">'Rapport - %s' % (object.name)</field>
+  </record>
+
+  <template id="report_training_session_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2>Rapport de participation</h2>
+            <p><strong>Libellé :</strong> <t t-esc="doc.name"/></p>
+            <p><strong>Plan :</strong> <t t-esc="doc.plan_id.display_name or ''"/></p>
+            <p><strong>Date :</strong> <t t-esc="doc.date_done or ''"/></p>
+            <p><strong>Taux de présence :</strong> <t t-esc="'{:.2f} %'.format(doc.presence_rate or 0.0)"/>
+</p>
+
+            <h3>Participants</h3>
+            <table class="table table-sm o_main_table">
+              <thead>
+                <tr>
+                  <th>Employé</th>
+                  <th>Présent</th>
+                  <th>Évaluation</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <t t-foreach="doc.participant_line_ids" t-as="line">
+                  <tr>
+                    <td><t t-esc="line.employee_id.name"/></td>
+                    <td><t t-esc="line.present and 'Oui' or 'Non'"/></td>
+                    <td><t t-esc="line.evaluation or ''"/></td>
+                    <td><t t-esc="line.note or ''"/></td>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+
+</odoo>

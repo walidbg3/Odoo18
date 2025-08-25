@@ -1,0 +1,77 @@
+<odoo>
+  <!-- Action -->
+  <record id="action_competency_dashboard" model="ir.actions.act_window">
+    <field name="name">Tableau de bord Compétences</field>
+    <field name="res_model">mgmtsystem.competency.dashboard</field>
+    <field name="view_mode">form</field>
+    <field name="target">current</field>
+    <field name="context">{}</field>
+  </record>
+
+  <!-- Menu -->
+  <menuitem id="menu_competency_dashboard"
+            name="Tableau de bord"
+            parent="mgmtsystem_competency.menu_competency_root"
+            action="action_competency_dashboard"
+            sequence="40"
+            groups="mgmtsystem_competency.group_comp_hr,mgmtsystem_competency.group_comp_manager"/>
+
+  <!-- Form dashboard -->
+  <record id="view_competency_dashboard_form" model="ir.ui.view">
+    <field name="name">mgmtsystem.competency.dashboard.form</field>
+    <field name="model">mgmtsystem.competency.dashboard</field>
+    <field name="arch" type="xml">
+      <form string="Tableau de bord Compétences">
+        <header>
+          <button name="action_open_plans" type="object" class="btn-secondary" string="Voir plans"/>
+          <button name="action_open_sessions" type="object" class="btn-secondary" string="Voir réalisées"/>
+          <button name="action_open_evaluations" type="object" class="btn-secondary" string="Voir évaluations"/>
+          <button name="action_open_gaps" type="object" class="btn-secondary" string="Écarts"/>
+          <button name="action_open_expiring_certs" type="object" class="btn-secondary" string="Certifs à échéance"/>
+        </header>
+
+        <sheet>
+          <group col="6">
+            <group string="Période">
+              <field name="date_from"/>
+              <field name="date_to"/>
+              <!-- Use div/span instead of label -->
+              <div class="o_form_label">Modifier les dates pour recalculer les KPI.</div>
+            </group>
+
+            <group string="Effectif et Formation">
+              <field name="total_employees"/>
+              <field name="trained_employees"/>
+              <field name="trained_ratio"/>
+            </group>
+
+            <group string="Formations">
+              <field name="plans_planned"/>
+              <field name="plans_done"/>
+              <field name="plans_cancelled"/>
+            </group>
+
+            <group string="Budget">
+              <field name="budget_planned_total"/>
+              <field name="budget_done_total"/>
+              <field name="budget_gap"/>
+            </group>
+
+            <group string="Satisfaction">
+              <field name="satisfaction_avg"/>
+              <div class="o_form_label">Moyenne L1 (réaction) × 20</div>
+            </group>
+
+            <group string="Risques">
+              <field name="gaps_count"/>
+              <field name="expiring_certs_count"/>
+            </group>
+          </group>
+
+          <separator string="Conseil d'analyse"/>
+          <div class="o_form_label">• Utilisez les boutons en haut pour ouvrir les listes/graphes correspondants.</div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

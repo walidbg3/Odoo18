@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- Action & menu -->
+  <record id="action_training_session" model="ir.actions.act_window">
+    <field name="name">Suivi des formations</field>
+    <field name="res_model">mgmtsystem.training.session</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_training_session"
+            name="Suivi des formations"
+            parent="mgmtsystem_competency.menu_competency_root"
+            action="action_training_session"
+            sequence="30"
+            groups="mgmtsystem_competency.group_comp_hr,mgmtsystem_competency.group_comp_manager"/>
+
+  <!-- Liste -->
+  <record id="view_training_session_list" model="ir.ui.view">
+    <field name="name">mgmtsystem.training.session.list</field>
+    <field name="model">mgmtsystem.training.session</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="plan_id"/>
+        <field name="date_done"/>
+        <field name="presence_rate"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Formulaire -->
+  <record id="view_training_session_form" model="ir.ui.view">
+    <field name="name">mgmtsystem.training.session.form</field>
+    <field name="model">mgmtsystem.training.session</field>
+    <field name="arch" type="xml">
+      <form string="Suivi des formations">
+        <header>
+          <button name="action_mark_done" type="object" string="Marquer réalisée"
+                  invisible="state == 'done'"/>
+          <button name="action_print_participation_report" type="object"
+                  string="Imprimer rapport" class="btn-primary"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+        </header>
+
+        <sheet>
+          <group col="2">
+            <group>
+              <field name="name"/>
+              <field name="plan_id" options="{'no_open': False}"/>
+              <field name="date_done"/>
+              <field name="presence_rate" readonly="1"/>
+            </group>
+            <group>
+              <field name="competency_ids" widget="many2many_tags" readonly="1"/>
+              <field name="attestation_ids" widget="many2many_binary"/>
+            </group>
+          </group>
+
+          <group string="Participants">
+            <field name="participant_line_ids">
+              <list editable="bottom">
+                <field name="employee_id"/>
+                <field name="present"/>
+                <field name="evaluation"/>
+                <field name="certificate_ids" widget="many2many_binary"/>
+                <field name="note"/>
+              </list>
+            </field>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+
+  <!-- Recherche -->
+  <record id="view_training_session_search" model="ir.ui.view">
+    <field name="name">mgmtsystem.training.session.search</field>
+    <field name="model">mgmtsystem.training.session</field>
+    <field name="arch" type="xml">
+      <search string="Suivi des formations">
+        <field name="name"/>
+        <field name="plan_id"/>
+        <filter name="done" string="Réalisées" domain="[('state','=','done')]"/>
+        <group expand="0" string="Grouper par...">
+          <filter string="Date" name="grp_date" context="{'group_by':'date_done'}"/>
+          <filter string="Plan" name="grp_plan" context="{'group_by':'plan_id'}"/>
+          <filter string="Statut" name="grp_state" context="{'group_by':'state'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+</odoo>
+

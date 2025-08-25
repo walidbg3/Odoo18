@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_test_item_viewer,test.item.viewer,model_test_item,mgmtsystem.group_mgmtsystem_viewer,1,0,0,0
+access_test_item_user,test.item.user,model_test_item,mgmtsystem.group_mgmtsystem_user,1,1,1,0
+access_test_item_manager,test.item.manager,model_test_item,mgmtsystem.group_mgmtsystem_manager,1,1,1,1

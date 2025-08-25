@@ -1,0 +1,65 @@
+<odoo>
+  <!-- Sample Risks -->
+  <record id="risk_1" model="mgmtsystem.risk">
+    <field name="name">Sécurité des données</field>
+    <field name="description">Risque lié à la fuite d’informations sensibles.</field>
+    <field name="risk_type">operational</field>
+    <field name="responsible_id" ref="base.user_admin"/>
+    <field name="identification_date">2025-08-01</field>
+    <field name="site_id">siege</field>
+  </record>
+
+  <record id="risk_2" model="mgmtsystem.risk">
+    <field name="name">Conformité RGPD</field>
+    <field name="description">Risque de non-conformité avec la réglementation RGPD.</field>
+    <field name="risk_type">compliance</field>
+    <field name="responsible_id" ref="base.user_admin"/>
+    <field name="identification_date">2025-07-15</field>
+    <field name="site_id">schiele_agadir</field>
+  </record>
+
+  <!-- Sample Risk Actions -->
+  <record id="risk_action_1" model="mgmtsystem.risk.action">
+    <field name="name">Audit sécurité réseau</field>
+    <field name="action_type">preventive</field>
+    <field name="risk_id" ref="risk_1"/>
+    <field name="responsible_id" ref="base.user_admin"/>
+    <field name="start_date">2025-08-10</field>
+    <field name="due_date">2025-08-25</field>
+    <field name="status">in_progress</field>
+    <field name="priority">high</field>
+    <field name="progress">45.0</field>
+  </record>
+
+  <!-- Sample Evaluations -->
+  <record id="risk_evaluation_1" model="mgmtsystem.risk.evaluation">
+    <field name="risk_id" ref="risk_1"/>
+    <field name="evaluation_date">2025-08-01</field>
+    <field name="severity">8</field>
+    <field name="frequency">5</field>
+    <field name="control">Mise à jour pare-feu et formation</field>
+    <field name="detectability">6</field>
+    <field name="methodology">Analyse qualitative</field>
+    <field name="evaluator_comments">Situation sous contrôle partiel</field>
+  </record>
+
+  <!-- Sample Reevaluation -->
+  <record id="risk_reevaluation_1" model="mgmtsystem.risk.reevaluation">
+    <field name="risk_id" ref="risk_1"/>
+    <field name="reevaluation_date">2025-08-20</field>
+    <field name="new_severity">6</field>
+    <field name="new_frequency">4</field>
+    <field name="new_control">Déploiement IDS</field>
+    <field name="decision">reduce</field>
+    <field name="next_review_date">2025-10-20</field>
+  </record>
+
+  <!-- Sample Regulatory Compliance -->
+  <record id="risk_regulatory_1" model="mgmtsystem.risk.regulatory">
+    <field name="risk_id" ref="risk_2"/>
+    <field name="reference">RGPD Art. 32</field>
+    <field name="compliance_state">pending</field>
+    <field name="comment">En cours d’évaluation par DPO</field>
+  </record>
+</odoo>
+

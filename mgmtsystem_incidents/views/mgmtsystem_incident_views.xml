@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Séquence auto pour le N° d'incident -->
+    <record id="seq_mgmtsystem_incident" model="ir.sequence">
+        <field name="name">Numéro Incident</field>
+        <field name="code">mgmtsystem.incident</field>
+        <field name="prefix">INC-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- Vue liste -->
+    <record id="view_mgmtsystem_incident_list" model="ir.ui.view">
+        <field name="name">mgmtsystem.incident.list</field>
+        <field name="model">mgmtsystem.incident</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="type_incident"/>
+                <field name="date_incident"/>
+                <field name="lieu"/>
+                <field name="service"/>
+		<field name="site_id"/>
+                <field name="responsable_id"/>
+                <field name="gravite"/>
+		<field name="impact"/> 
+               <field name="risk_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vue formulaire -->
+    <record id="view_mgmtsystem_incident_form" model="ir.ui.view">
+        <field name="name">mgmtsystem.incident.form</field>
+        <field name="model">mgmtsystem.incident</field>
+        <field name="arch" type="xml">
+            <form string="Gestion des incidents">
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="type_incident"/>
+                        <field name="description"/>
+                        <field name="date_incident"/>
+                        <field name="lieu"/>
+                        <field name="service"/>
+			<field name="site_id"/>
+                        <field name="responsable_id"/>
+                        <field name="gravite"/>
+			<field name="impact"/>
+                        <field name="causes"/>
+                        <field name="risk_id"/>
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_mgmtsystem_incident" model="ir.actions.act_window">
+        <field name="name">Gestion des Incidents</field>
+        <field name="res_model">mgmtsystem.incident</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_mgmtsystem_incident_list"/>
+    </record>
+
+    <!-- Menu sous "Management System" -->
+    <menuitem id="menu_mgmtsystem_incident_root"
+          name="Incidents"
+          parent="mgmtsystem.menu_mgmtsystem_root"
+          sequence="40"/>
+
+    <menuitem id="menu_mgmtsystem_incident" name="Gestion des Incidents"
+              parent="menu_mgmtsystem_incident_root" action="action_mgmtsystem_incident"/>
+</odoo>

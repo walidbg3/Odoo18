@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- ====== Graph 1 : Nombre de risques par niveau de criticité ====== -->
+  <record id="view_graph_risks_by_criticality" model="ir.ui.view">
+    <field name="name">mgmtsystem.risk.graph.by.criticality</field>
+    <field name="model">mgmtsystem.risk</field>
+    <field name="arch" type="xml">
+      <graph string="Risques par criticité" type="bar">
+        <!-- 'id' en measure compte le nombre d'enregistrements -->
+        <field name="id" type="measure"/>
+        <field name="criticality_level" type="row"/>
+      </graph>
+    </field>
+  </record>
+
+  <record id="action_graph_risks_by_criticality" model="ir.actions.act_window">
+    <field name="name">Risques par Criticité</field>
+    <field name="res_model">mgmtsystem.risk</field>
+    <field name="view_mode">graph,pivot</field>
+    <field name="view_id" ref="view_graph_risks_by_criticality"/>
+    <field name="context">{}</field>
+  </record>
+
+  <!-- ====== Graph 2 : Répartition des types (camembert) ====== -->
+  <record id="view_graph_risks_by_type" model="ir.ui.view">
+    <field name="name">mgmtsystem.risk.graph.by.type</field>
+    <field name="model">mgmtsystem.risk</field>
+    <field name="arch" type="xml">
+      <graph string="Répartition par type" type="pie">
+        <field name="id" type="measure"/>
+        <field name="risk_type" type="row"/>
+      </graph>
+    </field>
+  </record>
+
+  <record id="action_graph_risks_by_type" model="ir.actions.act_window">
+    <field name="name">Répartition des Types</field>
+    <field name="res_model">mgmtsystem.risk</field>
+    <field name="view_mode">graph,pivot</field>
+    <field name="view_id" ref="view_graph_risks_by_type"/>
+  </record>
+
+  <!-- ====== Graph 3 : État d’avancement des actions ====== -->
+  <record id="view_graph_actions_status" model="ir.ui.view">
+    <field name="name">mgmtsystem.risk.action.graph.status</field>
+    <field name="model">mgmtsystem.risk.action</field>
+    <field name="arch" type="xml">
+      <graph string="Actions par statut" type="bar" stacked="True">
+        <field name="id" type="measure"/>
+        <field name="status" type="row"/>
+        <field name="priority" type="col"/>
+      </graph>
+    </field>
+  </record>
+
+  <record id="action_graph_actions_status" model="ir.actions.act_window">
+    <field name="name">Actions par Statut</field>
+    <field name="res_model">mgmtsystem.risk.action</field>
+    <field name="view_mode">graph,pivot</field>
+    <field name="view_id" ref="view_graph_actions_status"/>
+    <!-- search view spécifique aux risques pas nécessaire ici -->
+  </record>
+
+  <!-- ====== Liste filtrée : Actions en retard ====== -->
+  <record id="action_actions_overdue" model="ir.actions.act_window">
+    <field name="name">Actions en Retard</field>
+    <field name="res_model">mgmtsystem.risk.action</field>
+    <field name="view_mode">list,form,graph,pivot</field>
+    <field name="domain">[('is_overdue','=',True)]</field>
+    <field name="context">{'group_by': 'risk_id'}</field>
+  </record>
+
+  <!-- ====== Graph 4 : Taux de réévaluation respecté ====== -->
+  <record id="view_graph_risks_reeval_rate" model="ir.ui.view">
+    <field name="name">mgmtsystem.risk.graph.reeval.rate</field>
+    <field name="model">mgmtsystem.risk</field>
+    <field name="arch" type="xml">
+      <graph string="Réévaluation respectée" type="pie">
+        <field name="id" type="measure"/>
+        <field name="reevaluation_respected" type="row"/>
+      </graph>
+    </field>
+  </record>
+
+  <record id="action_graph_risks_reeval_rate" model="ir.actions.act_window">
+    <field name="name">Taux de Réévaluation Respecté</field>
+    <field name="res_model">mgmtsystem.risk</field>
+    <field name="view_mode">graph,pivot</field>
+    <field name="view_id" ref="view_graph_risks_reeval_rate"/>
+    
+  </record>
+
+  <!-- ====== Menus Rapports ====== -->
+  <menuitem id="menu_mgmtsystem_risks_reports"
+            name="KPIs Risque"
+            parent="mgmtsystem.menu_mgmtsystem_report"
+            sequence="90"/>
+
+  <menuitem id="menu_rpt_risks_by_criticality"
+            name="Risques par Criticité"
+            parent="menu_mgmtsystem_risks_reports"
+            action="action_graph_risks_by_criticality"
+            sequence="10"/>
+
+  <menuitem id="menu_rpt_risks_by_type"
+            name="Répartition des Types"
+            parent="menu_mgmtsystem_risks_reports"
+            action="action_graph_risks_by_type"
+            sequence="20"/>
+
+  <menuitem id="menu_rpt_actions_status"
+            name="Actions par Statut"
+            parent="menu_mgmtsystem_risks_reports"
+            action="action_graph_actions_status"
+            sequence="30"/>
+
+  <menuitem id="menu_rpt_actions_overdue"
+            name="Actions en Retard"
+            parent="menu_mgmtsystem_risks_reports"
+            action="action_actions_overdue"
+            sequence="40"/>
+
+  <menuitem id="menu_rpt_reeval_rate"
+            name="Taux de Réévaluation Respecté"
+            parent="menu_mgmtsystem_risks_reports"
+            action="action_graph_risks_reeval_rate"
+            sequence="50"/>
+
+</odoo>
+

@@ -1,0 +1,49 @@
+<odoo>
+    <record id="view_mgmtsystem_risk_regulatory_list" model="ir.ui.view">
+        <field name="name">mgmtsystem.risk.regulatory.list</field>
+        <field name="model">mgmtsystem.risk.regulatory</field>
+        <field name="arch" type="xml">
+            <list>
+		<field name="regulatory_ref" readonly="1"/>
+                <field name="risk_id"/>
+                <field name="reference"/>
+                <field name="compliance_state"/>
+                <field name="last_check_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mgmtsystem_risk_regulatory_form" model="ir.ui.view">
+        <field name="name">mgmtsystem.risk.regulatory.form</field>
+        <field name="model">mgmtsystem.risk.regulatory</field>
+        <field name="arch" type="xml">
+            <form string="Conformité réglementaire">
+                <sheet>
+                    <group>
+			<field name="regulatory_ref" readonly="1"/>
+                        <field name="risk_id"/>
+                        <field name="reference"/>
+                        <field name="compliance_state"/>
+                        <field name="last_check_date"/>
+                    </group>
+                    <group>
+                        <field name="comment"/>
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mgmtsystem_risk_regulatory" model="ir.actions.act_window">
+        <field name="name">Conformité réglementaire</field>
+        <field name="res_model">mgmtsystem.risk.regulatory</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mgmtsystem_risk_regulatory"
+              name="Conformité réglementaire"
+              parent="menu_mgmtsystem_risks"
+              action="action_mgmtsystem_risk_regulatory"
+              sequence="50"/>
+</odoo>

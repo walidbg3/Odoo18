@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <!-- Action -->
+  <record id="action_training_plan" model="ir.actions.act_window">
+    <field name="name">Plan de formation</field>
+    <field name="res_model">mgmtsystem.training.plan</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- Menu (under your competency root) -->
+  <menuitem id="menu_training_plan"
+            name="Plan de formation"
+            parent="mgmtsystem_competency.menu_competency_root"
+            action="action_training_plan"
+            sequence="20"
+            groups="mgmtsystem_competency.group_comp_hr,mgmtsystem_competency.group_comp_manager"/>
+
+  <!-- List view -->
+  <record id="view_training_plan_list" model="ir.ui.view">
+    <field name="name">mgmtsystem.training.plan.list</field>
+    <field name="model">mgmtsystem.training.plan</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="planned_date"/>
+        <field name="duration"/>
+        <field name="duration_unit"/>
+        <field name="location_type"/>
+        <field name="budget_amount"/>
+        <field name="state"/>
+        <field name="participants_count"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Form view -->
+  <record id="view_training_plan_form" model="ir.ui.view">
+    <field name="name">mgmtsystem.training.plan.form</field>
+    <field name="model">mgmtsystem.training.plan</field>
+    <field name="arch" type="xml">
+      <form string="Plan de formation">
+        <header>
+          <button name="action_set_planned" type="object" string="Remettre en prévue"
+                  invisible="state == 'planned'"/>
+          <button name="action_start" type="object" string="Démarrer"
+                  invisible="state != 'planned'"/>
+          <button name="action_done" type="object" string="Clôturer"
+                  invisible="state != 'in_progress'"/>
+          <button name="action_cancel" type="object" string="Annuler"
+                  invisible="state not in ['planned','in_progress']"/>
+          <button name="action_notify_participants" type="object"
+                  string="Notifier les participants" class="btn-primary"/>
+          <field name="state" widget="statusbar" statusbar_visible="planned,in_progress,done,cancelled"/>
+        </header>
+
+        <sheet>
+          <group col="2">
+            <group>
+              <field name="name" placeholder="Ex: SST, Excel avancé…"/>
+              <field name="objective" placeholder="Objectifs pédagogiques, résultats attendus…"/>
+              <field name="competency_ids" widget="many2many_tags"/>
+            </group>
+            <group>
+              <field name="planned_date"/>
+              <field name="duration"/>
+              <field name="duration_unit" required="bool(duration)"/>
+              <field name="location_type"/>
+              <field name="location" invisible="location_type != 'onsite'"/>
+              <field name="venue_url" invisible="location_type != 'elearning'"/>
+              <field name="budget_amount"/>
+            </group>
+          </group>
+
+          <group col="2">
+            <group string="Public cible">
+              <!-- Users (participants employés) -->
+              <field name="target_user_ids" widget="many2many_avatar_user"
+                     placeholder="Sélectionnez des utilisateurs internes"/>
+              <!-- Optionnel: Profils (si vous les utilisez) -->
+              <field name="target_profile_ids" widget="many2many_tags"/>
+            </group>
+
+            <group string="Formateur">
+              <field name="trainer_type"/>
+              <field name="trainer_id" invisible="trainer_type != 'internal'"/>
+              <field name="trainer_external_name" invisible="trainer_type != 'external'"/>
+            </group>
+          </group>
+        </sheet>
+
+        <chatter/>
+      </form>
+    </field>
+  </record>
+
+  <!-- Search view -->
+  <record id="view_training_plan_search" model="ir.ui.view">
+    <field name="name">mgmtsystem.training.plan.search</field>
+    <field name="model">mgmtsystem.training.plan</field>
+    <field name="arch" type="xml">
+      <search string="Plan de formation">
+        <field name="name"/>
+        <filter string="À venir" name="future"
+                domain="[('planned_date','>=', context_today())]"/>
+        <filter string="En cours" name="in_progress"
+                domain="[('state','=','in_progress')]"/>
+        <filter string="Réalisées" name="done"
+                domain="[('state','=','done')]"/>
+        <group expand="0" string="Grouper par...">
+          <filter string="Date" name="grp_date" context="{'group_by':'planned_date'}"/>
+          <filter string="Statut" name="grp_state" context="{'group_by':'state'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+</odoo>
